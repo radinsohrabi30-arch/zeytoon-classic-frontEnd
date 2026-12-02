@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0d180e;
+  --gold-accent: #dfb755;
+}
+
+/* اعمال اجباری فونت وزیرمتن روی کل عناصر، اینپوت‌ها و دکمه‌ها */
+*,
+*::before,
+*::after,
+input,
+button,
+textarea,
+select {
+  font-family: var(--font-vazir), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+body {
+  background-color: #0d180e;
+  color: #f4f6f0;
+  font-family: var(--font-vazir), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  direction: rtl;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-3d {
+  transform-style: preserve-3d;
+}
+
+/* انیمیشن پروگرس‌بار اسلایدر لوکس */
+@keyframes progress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
