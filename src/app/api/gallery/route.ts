@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:5000';
+    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://94.184.43.175:5001';
     const res = await fetch(`${backendUrl}/api/gallery`, {
       cache: 'no-store'
     });

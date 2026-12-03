@@ -57,7 +57,7 @@ export default function Home() {
   useEffect(() => {
     const fetchGallery = async () => {
       try {
-        const res = await fetch('http://127.0.0.1:5001/api/gallery');
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://94.184.43.175:5001'}/api/gallery`);
         if (!res.ok) throw new Error('API fetch failed');
 
         const data = await res.json();

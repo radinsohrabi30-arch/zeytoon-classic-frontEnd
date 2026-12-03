@@ -16,7 +16,7 @@ export default function ContactPage() {
     setStatus(null);
 
     try {
-      const res = await fetch('http://127.0.0.1:5001/api/contact', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://94.184.43.175:5001'}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -31,7 +31,7 @@ export default function ContactSection() {
       // آدرس اندپوینت بک‌اند فلاسک (در صورت نیاز پورت یا دامنه سرور را تنظیم کنید)
       const apiUrl = process.env.NEXT_PUBLIC_API_URL 
         ? `${process.env.NEXT_PUBLIC_API_URL}/api/contact` 
-        : 'http://localhost:5000/api/contact'
+        : 'http://94.184.43.175:5001/api/contact'
 
       const res = await fetch(apiUrl, {
         method: 'POST',

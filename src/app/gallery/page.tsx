@@ -28,7 +28,7 @@ export default function GalleryPage() {
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
 
-  const BACKEND_BASE = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://127.0.0.1:5001';
+  const BACKEND_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://94.184.43.175:5001';
 
   const resolveImageUrl = (item: GalleryItem | null): string | null => {
     if (!item) return null;

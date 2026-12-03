@@ -31,7 +31,7 @@ export default function MenuPage() {
         setError(null);
 
         // آدرس روت تعریف‌شده در app.py روی پورت 5001
-        const res = await fetch('http://127.0.0.1:5001/api/menu');
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://94.184.43.175:5001'}/api/menu`);
 
         if (!res.ok) {
           throw new Error(`خطای سرور: ${res.status}`);
@@ -136,7 +136,7 @@ export default function MenuPage() {
             <h3 className="text-white font-bold mb-1">خطا در ارتباط با سرور</h3>
             <p className="text-neutral-300 text-xs mb-3">{error}</p>
             <p className="text-xs text-neutral-400">
-              مطمئن شوید فلاسک روی آدرس <span className="text-[#dfb755]">127.0.0.1:5001</span> در حال اجراست.
+              مطمئن شوید فلاسک روی آدرس <span className="text-[#dfb755]">94.184.43.175:5001</span> در حال اجراست.
             </p>
           </div>
         )}

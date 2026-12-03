@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 export async function GET() {
   try {
     // آدرس سرور فلسک (در حالت لوکال پورت ۵۰۰۰)
-    const backendRes = await fetch('http://127.0.0.1:5000/api/menu', {
+    const backendRes = await fetch('http://94.184.43.175:5001/api/menu', {
       cache: 'no-store' // برای دریافت آخرین تغییرات و عدم کش شدن
     });
 

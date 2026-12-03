@@ -29,7 +29,7 @@ const vazir = Vazirmatn({
   display: 'swap',
 });
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5001';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://94.184.43.175:5001';
 
 interface UserData {
   id?: number;
