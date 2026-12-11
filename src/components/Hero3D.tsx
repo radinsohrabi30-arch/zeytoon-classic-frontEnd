@@ -1,6 +1,16 @@
 'use client';
+
+import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, BookOpen, Utensils, Star, ShieldCheck, Award } from 'lucide-react';
+import {
+  ShoppingBag,
+  BookOpen,
+  Utensils,
+  Star,
+  ShieldCheck,
+  Award,
+  Flame,
+} from 'lucide-react';
 
 export default function Hero3D() {
   return (
@@ -15,7 +25,7 @@ export default function Hero3D() {
         <div className="lg:col-span-7 text-center lg:text-right space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1b2d1c] border border-[#dfb755]/30 text-[#dfb755] text-xs font-semibold shadow-inner">
             <Star className="w-3.5 h-3.5 fill-[#dfb755]" />
-            <span>تجربه‌ای متفاوت از شکوه و طعم در تبریز</span>
+            <span>تجربه‌ای متفاوت از شکوه و طعم اصیل در تبریز</span>
           </div>
 
           <div className="space-y-2">
@@ -26,18 +36,18 @@ export default function Hero3D() {
               </span>
             </h1>
 
-            {/* نشان مدیریت سهرابی اصل */}
             <div className="inline-flex items-center gap-2 pt-1">
-              <span className="h-[1px] w-6 bg-[#dfb755]/50 hidden sm:inline-block" />
+              <span className="h-px w-6 bg-[#dfb755]/50 hidden sm:inline-block" />
               <p className="text-sm sm:text-base font-serif text-[#dfb755] font-semibold tracking-wide">
                 به مدیریت سهرابی اصل
               </p>
-              <span className="h-[1px] w-6 bg-[#dfb755]/50 hidden sm:inline-block" />
+              <span className="h-px w-6 bg-[#dfb755]/50 hidden sm:inline-block" />
             </div>
           </div>
 
           <p className="text-sm sm:text-base text-gray-300 max-w-xl mx-auto lg:mx-0 leading-8 text-justify lg:text-right">
-            محیطی دل‌انگیز با برکه‌های زلال و درختان استوایی همیشه‌سبز، همراه با اصیل‌ترین طعم‌های کباب آذربایجان و غذاهای فرنگی طبخ‌شده با روغن زیتون ناب.
+            فضایی مجلل و کلاسیک در قلب تبریز؛ تجربهٔ طعم اصیل کباب‌های سنتی
+            آذربایجان، طبخ‌شده روی زغال طبیعی با گوشت تازه و برنج درجه یک ایرانی.
           </p>
 
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
@@ -58,33 +68,51 @@ export default function Hero3D() {
             </Link>
           </div>
 
-          <div className="flex items-center justify-center lg:justify-start gap-8 pt-6 border-t border-white/10 text-xs text-gray-400">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 sm:gap-8 pt-6 border-t border-white/10 text-xs text-gray-400">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#dfb755]" />
-              <span>مواد اولیه ارگانیک و تازه</span>
+              <span>گوشت تازه کشتار روز</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Flame className="w-4 h-4 text-[#dfb755]" />
+              <span>پخت روی زغال طبیعی</span>
             </div>
             <div className="flex items-center gap-2">
               <Utensils className="w-4 h-4 text-[#dfb755]" />
-              <span>آشپزخانه استاندارد و مجهز</span>
+              <span>آشپزخانه استاندارد</span>
             </div>
           </div>
         </div>
 
-        {/* ستون کارت بصری سه‌بعدی */}
+        {/* ستون کارت بصری با لوگوی رسمی رستوران */}
         <div className="lg:col-span-5 flex justify-center">
-          <div className="relative w-72 sm:w-80 h-96 rounded-3xl bg-gradient-to-b from-[#1b2d1c] to-[#142315] border-2 border-[#dfb755]/30 p-6 flex flex-col items-center justify-between text-center shadow-2xl shadow-black/80 group hover:border-[#dfb755]/70 transition duration-500">
+          <div className="relative w-72 sm:w-80 min-h-[24rem] rounded-3xl bg-gradient-to-b from-[#1b2d1c] to-[#142315] border-2 border-[#dfb755]/30 p-6 flex flex-col items-center justify-between text-center shadow-2xl shadow-black/80 group hover:border-[#dfb755]/70 transition duration-500">
             
-            <div className="w-36 h-36 rounded-full bg-[#0d180e] border-2 border-[#dfb755]/50 flex items-center justify-center shadow-inner text-6xl group-hover:scale-105 transition duration-500">
-              🌿
+            {/* دایره لوگو با حاشیه طلایی */}
+            <div className="relative w-36 h-36 rounded-full bg-[#0d180e] border-2 border-[#dfb755]/50 overflow-hidden shadow-inner group-hover:scale-105 transition duration-500 flex items-center justify-center">
+              <Image
+                src="/logo.jpeg"
+                alt="لوگوی رستوران زیتون کلاسیک"
+                fill
+                sizes="144px"
+                className="object-cover"
+                priority
+                unoptimized
+              />
             </div>
 
-            <div className="space-y-2">
-              <span className="text-xs text-[#dfb755] tracking-widest uppercase font-semibold">Zeytoon Classic</span>
-              <h3 className="text-2xl font-black text-white">طعم اصالت و آرامش</h3>
-              <p className="text-xs text-gray-400">محیطی رویایی و آرام در آبرسان تبریز</p>
-              
-              {/* تگ کوچک و ظریف داخل کارت */}
-              <div className="pt-1">
+            <div className="space-y-2 mt-5">
+              <span className="text-xs text-[#dfb755] tracking-widest uppercase font-semibold">
+                ZEYTOON CLASSIC
+              </span>
+              <h3 className="text-2xl font-black text-white">
+                طعم اصیل کباب تبریز
+              </h3>
+              <p className="text-xs text-gray-400">
+                سالن اختصاصی پذیرایی و ضیافت‌های مجلل
+              </p>
+
+              <div className="pt-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0d180e]/90 border border-[#dfb755]/40 text-[11px] text-[#dfb755] font-medium">
                   <Award className="w-3 h-3 text-[#dfb755]" />
                   <span>مدیریت: سهرابی اصل</span>
@@ -92,15 +120,21 @@ export default function Hero3D() {
               </div>
             </div>
 
-            <div className="w-full bg-[#0d180e]/70 border border-white/5 rounded-2xl p-3 flex justify-around text-xs text-gray-300">
+            <div className="w-full bg-[#0d180e]/70 border border-white/5 rounded-2xl p-3 flex justify-around text-xs text-gray-300 mt-6">
               <div>
-                <span className="block text-[#dfb755] font-bold text-sm">۴.۸ / ۵</span>
+                <span className="block text-[#dfb755] font-bold text-sm">
+                  ۴.۸ / ۵
+                </span>
                 <span>رضایت مهمانان</span>
               </div>
+
               <div className="border-r border-white/10" />
+
               <div>
-                <span className="block text-[#dfb755] font-bold text-sm">۱۰۰٪</span>
-                <span>گوشت گرم کشتار روز</span>
+                <span className="block text-[#dfb755] font-bold text-sm">
+                  ۱۰۰٪
+                </span>
+                <span>گوشت گرم روز</span>
               </div>
             </div>
 

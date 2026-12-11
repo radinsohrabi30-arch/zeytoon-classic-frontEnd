@@ -1,6 +1,6 @@
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
-import { Trees, Sparkles, HeartHandshake, UtensilsCrossed } from 'lucide-react';
+import { Sparkles, HeartHandshake, UtensilsCrossed } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -62,15 +62,17 @@ export default function AboutPage() {
         {/* ویژگی‌ها */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
           <div className="bg-[#142315] border border-white/10 rounded-2xl p-6 text-center">
-            <Trees className="w-8 h-8 text-[#dfb755] mx-auto mb-3" />
-            <h3 className="text-white font-bold mb-2">باغ استوایی و پرندگان آزاد</h3>
-            <p className="text-xs text-gray-400">درختان همیشه‌سبز، صدای آب و ماهی‌های مسحورکننده</p>
+            <Sparkles className="w-8 h-8 text-[#dfb755] mx-auto mb-3" />
+            <h3 className="text-white font-bold mb-2">طعم اصیل غذاهای ایرانی</h3>
+            <p className="text-xs text-gray-400">مواد اولیه تازه و دستورپخت‌های اصیل، با دقت و عشق آماده می‌شوند</p>
           </div>
+
           <div className="bg-[#142315] border border-white/10 rounded-2xl p-6 text-center">
             <UtensilsCrossed className="w-8 h-8 text-[#dfb755] mx-auto mb-3" />
             <h3 className="text-white font-bold mb-2">منوی کامل سنتی و مدرن</h3>
             <p className="text-xs text-gray-400">طبخ استاندارد مطابق اصیل‌ترین ذائقه ایرانی</p>
           </div>
+
           <div className="bg-[#142315] border border-white/10 rounded-2xl p-6 text-center">
             <HeartHandshake className="w-8 h-8 text-[#dfb755] mx-auto mb-3" />
             <h3 className="text-white font-bold mb-2">میزبانی مجلل</h3>

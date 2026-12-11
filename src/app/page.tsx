@@ -35,25 +35,25 @@ const fallbackSlides: SlideItem[] = [
   {
     id: 'f2',
     src: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1920&auto=format&fit=crop',
-    title: 'شکوه میزبانی در عمارتی اصیل',
+    title: 'شکوه میزبانی در فضایی مجلل و کلاسیک',
     enTag: 'HERITAGE & AMBIANCE',
   },
   {
     id: 'f3',
     src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1920&auto=format&fit=crop',
-    title: 'سینی‌های شاهانه و ضیافت‌های تبریز',
+    title: 'سینی‌های شاهانه و ضیافت‌های اصیل تبریز',
     enTag: 'AZERBAIJANI CUISINE',
   },
 ];
 
-const SLIDE_DURATION = 4500; // مدت‌زمان هر اسلاید به میلی‌ثانیه
+const SLIDE_DURATION = 4500;
 
 export default function Home() {
   const [slides, setSlides] = useState<SlideItem[]>(fallbackSlides);
   const [currentSlide, setCurrentSlide] = useState<number>(0);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // ۱. دریافت تصاویر از API گالری فلاسک
+  // دریافت تصاویر از API گالری فلاسک
   useEffect(() => {
     const fetchGallery = async () => {
       try {
@@ -78,7 +78,6 @@ export default function Home() {
     fetchGallery();
   }, []);
 
-  // توابع هدایت اسلایدها
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   }, [slides.length]);
@@ -87,7 +86,6 @@ export default function Home() {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   }, [slides.length]);
 
-  // ۲. مدیریت اتوماتیک و قطعی تایمر اسلایدر
   const resetTimer = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
     if (slides.length > 1) {
@@ -126,17 +124,14 @@ export default function Home() {
       <Header />
       <Hero3D />
 
-      {/* ============================================================== */}
-      {/* سکشن گالری و اسلایدر خودکار فوق‌لوکس (ژورنالی Naoto Fukasawa) */}
-      {/* ============================================================== */}
+      {/* اسلایدر ژورنالی */}
       <section className="relative w-full py-10 lg:py-16 px-4 sm:px-6 lg:px-12 max-w-[1700px] mx-auto">
-        {/* نور پس‌زمینه آمبینت لوکس */}
         <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-[#dfb755]/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-10 left-10 w-80 h-80 bg-[#163519]/25 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="relative rounded-[2.5rem] bg-gradient-to-b from-[#111e13]/90 via-[#0d180e]/95 to-[#09120a] border border-[#dfb755]/25 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] overflow-hidden backdrop-blur-2xl">
           
-          {/* خط باریک پروگرس‌بار طلایی برای نمایش زمان تعویض خودکار */}
+          {/* نوار پیشرفت زمانی */}
           <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#dfb755]/10 z-30 overflow-hidden">
             <div 
               key={currentSlide} 
@@ -146,10 +141,9 @@ export default function Home() {
 
           <div className="flex flex-col-reverse lg:flex-row min-h-[580px] lg:h-[76vh] max-h-[860px]">
 
-            {/* ستون راست: متن ژورنالی و اکشن‌ها */}
+            {/* ستون متنی */}
             <div className="w-full lg:w-[42%] xl:w-[35%] p-8 sm:p-12 lg:p-14 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#dfb755]/15 bg-gradient-to-b from-black/25 to-black/60 relative z-20">
               
-              {/* نشان اصالت و مدیریت */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#dfb755] animate-ping" />
@@ -175,15 +169,15 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* بخش توضیحات و دکمه سفارش */}
+              {/* متن توضیحات بازنویسی‌شده */}
               <div className="my-8 space-y-6">
                 <p className="text-[#cbc4b1] text-sm sm:text-base leading-relaxed text-justify font-light">
-                  تجربه شکوه طعم کباب‌های دست‌چین شده با مرغوب‌ترین گوشت تازه گوسفندی، پخت سنتی بر روی زغال چوب و عطر دل‌انگیز برنج ناب ایرانی.
+                  تجربه شکوه طعم اصیل کباب‌های دست‌چین شده تبریز با گوشت تازه گوسفندی، پخت سنتی بر روی منقل و زغال طبیعی چوب و عطر دل‌انگیز برنج صددرصد ایرانی در فضایی مجلل و کلاسیک.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <Link
-                    href="/menu"
+                    href="/order"
                     className="relative group overflow-hidden inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-gradient-to-r from-[#dfb755] via-[#edd084] to-[#dfb755] text-[#0d180e] font-extrabold text-sm shadow-[0_10px_30px_rgba(223,183,85,0.25)] hover:shadow-[0_15px_35px_rgba(223,183,85,0.4)] transition-all duration-300 hover:scale-[1.02] active:scale-95"
                   >
                     <span className="relative z-10">مشاهده منو و سفارش آنلاین</span>
@@ -200,7 +194,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* کنترلر اسلایدر، شماره‌گذار و دکمه‌های ناوبری */}
+              {/* شمارنده و کنترلرها */}
               <div className="pt-6 border-t border-[#dfb755]/15 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="text-xs font-mono text-[#dfb755]">
@@ -210,7 +204,6 @@ export default function Home() {
                     <span className="opacity-40 text-neutral-400"> / 0{slides.length}</span>
                   </div>
 
-                  {/* ایندیکاتور خطی ژورنالی */}
                   <div className="flex items-center gap-1.5 mr-2">
                     {slides.map((_, idx) => (
                       <button
@@ -227,7 +220,6 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* دکمه‌های چپ و راست با گلس فریم */}
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handlePrev}
@@ -248,7 +240,7 @@ export default function Home() {
 
             </div>
 
-            {/* ستون چپ: فریم عکس سینمایی تمام‌عرض */}
+            {/* ستون عکس سینمایی */}
             <div className="relative flex-1 h-[400px] sm:h-[480px] lg:h-full overflow-hidden bg-[#060c07]">
               {slides.map((slide, index) => (
                 <div
@@ -267,12 +259,10 @@ export default function Home() {
                       index === currentSlide ? 'scale-105' : 'scale-100'
                     }`}
                   />
-                  {/* گرادیان سینمایی */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09120a] via-black/20 to-black/40" />
                 </div>
               ))}
 
-              {/* کپسول شناور اطلاعات اسلاید */}
               <div className="absolute bottom-6 right-6 lg:bottom-10 lg:right-10 z-20 pointer-events-none">
                 <div className="px-5 py-3 rounded-2xl bg-black/75 backdrop-blur-xl border border-[#dfb755]/35 shadow-[0_15px_30px_rgba(0,0,0,0.8)] flex items-center gap-4">
                   <div className="w-10 h-10 rounded-xl bg-[#dfb755]/15 border border-[#dfb755]/30 flex items-center justify-center text-[#dfb755]">
@@ -289,7 +279,6 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* نشان اصالت تبریز در گوشه بالا */}
               <div className="absolute top-6 left-6 z-20 pointer-events-none">
                 <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[11px] font-mono text-[#dfb755]/90">
                   <Award className="w-3.5 h-3.5 text-[#dfb755]" />
@@ -302,9 +291,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============================================================== */}
-      {/* ردیف آیکون‌ها و نقاط قوت مجموعه */}
-      {/* ============================================================== */}
+      {/* نقاط قوت */}
       <section className="max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-12 py-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {[
@@ -329,9 +316,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============================================================== */}
-      {/* بخش کارت‌های دسترسی سریع (درباره ما و تماس) */}
-      {/* ============================================================== */}
+      {/* کارت‌های درباره ما و تماس */}
       <section className="py-14 max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           
